@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Human-LifeSaver | Emergency Response System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7f6; color: #333; }
+        header { background: #0d47a1; color: white; padding: 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 28px; }
+        header p { margin: 5px 0 0; font-size: 16px; color: #bbdefb; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 15px; }
+        .alert-box { background: #ffebee; border: 3px solid #d32f2f; border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 25px; }
+        .horn-btn { background: #d32f2f; color: white; border: none; padding: 15px 30px; font-size: 20px; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .horn-btn:hover { background: #b71c1c; }
+        .stop-btn { background: #388e3c; color: white; border: none; padding: 12px 25px; font-size: 16px; border-radius: 8px; cursor: pointer; margin-left: 10px; display: none; }
+        #humanHelp { display: none; margin-top: 20px; background: #fff; padding: 15px; border-radius: 8px; border-left: 6px solid #d32f2f; text-align: left; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .card h3 { color: #0d47a1; margin-top: 0; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; color: white; }
+        .before { background: #1976d2; }
+        .during { background: #d32f2f; }
+        .after { background: #388e3c; }
+        .other-box { background: white; padding: 20px; border-radius: 10px; margin-top: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        footer { text-align: center; padding: 15px; background: #263238; color: white; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚨 AI-Human-LifeSaver</h1>
+    <p>AI Alerts with Horn, Humans Save the Life — Before, During & After Emergency System</p>
+</header>
+
+<div class="container">
+    <div class="alert-box" id="alertBox">
+        <h2 style="color:#d32f2f; margin-top:0;">⚠️ Live Emergency Simulation (Patient Unconscious / Heart Attack)</h2>
+        <p>AI detects sudden collapse or abnormal heart rate and triggers a <b>Loud Horn</b> so nearby humans can save the life.</p>
+        <button class="horn-btn" onclick="triggerHorn()">🔊 TRIGGER AI EMERGENCY HORN</button>
+        <button class="stop-btn" id="stopBtn" onclick="stopHorn()">✅ STOP HORN (HELP ARRIVED)</button>
+
+        <div id="humanHelp">
+            <h3 style="color:#d32f2f; margin-top:0;">🆘 HUMAN ACTION NEEDED IMMEDIATELY!</h3>
+            <p><b>AI can only sound the alarm — YOU are the life saver! Follow these steps:</b></p>
+            <ul>
+                <li><b>Step 1 (Check Consciousness):</b> Tap the person's shoulder/hand firmly and shout to check response.</li>
+                <li><b>Step 2 (Chest Compressions - CPR):</b> If unresponsive & not breathing, push hard and fast in the center of the chest (100-120/min).</li>
+                <li><b>Step 3 (Emergency Call):</b> Call 108 / Ambulance (AI has already shared GPS location to the nearest hospital).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <span class="badge before">PHASE 1: BEFORE EMERGENCY</span>
+            <h3>🔍 AI Health Prediction</h3>
+            <p><b>AI Role:</b> Monitors Heart Rate (78 BPM), BP (120/80), and SpO2 (98%) to predict heart attack risks early.</p>
+            <p><b>Human Role:</b> Patient & family receive early warnings and consult a doctor before crisis occurs.</p>
+        </div>
+
+        <div class="card">
+            <span class="badge during">PHASE 2: DURING EMERGENCY</span>
+            <h3>📢 AI Horn + Human CPR</h3>
+            <p><b>AI Role:</b> Detects unconsciousness and blows a loud horn to alert people around.</p>
+            <p><b>Human Role:</b> Nearby bystanders respond immediately with hand/shoulder tap & chest compressions (CPR).</p>
+        </div>
+
+        <div class="card">
+            <span class="badge after">PHASE 3: AFTER EMERGENCY</span>
+            <h3>🏥 Hospital & Recovery</h3>
+            <p><b>AI Role:</b> Shares live location and medical history with the ambulance and emergency doctors.</p>
+            <p><b>Human Role:</b> Bystanders stay with the patient until medical help arrives and support recovery.</p>
+        </div>
+    </div>
+
+    <div class="other-box">
+        <h3 style="color:#0d47a1; margin-top:0;">🌍 Beyond Heart Attack: AI + Human Help in Other Emergencies</h3>
+        <ul>
+            <li><b>Seizures (Fits):</b> AI detects abnormal jerks & sounds alarm ➔ Humans turn the patient to one side (Recovery Position) to prevent injury.</li>
+            <li><b>Low Sugar / Fainting:</b> AI alerts sudden fall ➔ Humans check consciousness and provide glucose/water if awake.</li>
+            <li><b>Stroke Detection:</b> AI spots facial droop or speech slurring ➔ Humans rush the patient to the hospital within the Golden Hour.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    AI-Human-LifeSaver Project | Empowering Society to Save Lives Together
+</footer>
+
+<script>
+    let audioCtx = null, oscillator = null, intervalId = null;
+    function triggerHorn() {
+        document.getElementById('humanHelp').style.display = 'block';
+        document.getElementById('stopBtn').style.display = 'inline-block';
+        document.getElementById('alertBox').style.background = '#ffcdd2';
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        oscillator = audioCtx.createOscillator();
+        oscillator.type = 'sawtooth';
+        oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+        oscillator.connect(audioCtx.destination);
+        oscillator.start();
+        let high = true;
+        intervalId = setInterval(() => {
+            if (oscillator) {
+                oscillator.frequency.setValueAtTime(high ? 850 : 600, audioCtx.currentTime);
+                high = !high;
+            }
+        }, 400);
+    }
+    function stopHorn() {
+        if (oscillator) { oscillator.stop(); oscillator.disconnect(); oscillator = null; }
+        if (intervalId) { clearInterval(intervalId); }
+        document.getElementById('alertBox').style.background = '#e8f5e9';
+    }
+</script>
+</body>
+</html>
+
